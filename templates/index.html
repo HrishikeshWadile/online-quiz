@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Online Quiz App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Online Quiz</h1>
+
+        <form action="/submit" method="POST">
+
+            <div class="question">
+                <label>1. {{ questions[0]['question'] }}</label><br>
+                <input type="text" name="q1" placeholder="Your answer">
+            </div>
+
+            <div class="question">
+                <label>2. {{ questions[1]['question'] }}</label><br>
+                <input type="text" name="q2" placeholder="Your answer">
+            </div>
+
+            <button type="submit">Submit Quiz</button>
+        </form>
+    </div>
+</body>
+
+</html>
