@@ -1,226 +1,63 @@
-# 🚀 Student Feedback Form - DevOps Setup
+# Online Quiz Application
 
-This project demonstrates a simple **Flask-based Student Feedback Form** integrated with **Docker and Jenkins CI pipeline**.
+A simple web-based quiz application built with Flask.
 
----
+## Prerequisites
 
-## 📁 Project Structure
+- Python 3.8 or higher
+- pip (Python package installer)
+- Docker (optional, for containerized deployment)
 
-```
-student-feedback-form/
-│── app.py
-│── requirements.txt
-│── Dockerfile
-│── templates/
-│     ├── form.html
-│     └── responses.html
-│── README.md
-```
+## Setup
 
----
+1. Clone the repository or navigate to the project directory.
 
-# 🔹 1. Run Flask App Locally
+2. Install the required dependencies:
 
-### Install dependencies
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-```bash
-pip install -r requirements.txt
-```
+## Running Locally
 
-### Run application
+To run the application locally:
 
 ```bash
 python app.py
 ```
 
-### Open in browser
+The application will start on `http://localhost:5000`.
 
-```
-http://localhost:5000
-```
+## Running with Docker
 
----
+1. Build the Docker image:
 
-# 🔹 2. Docker Setup
+   ```bash
+   docker build -t online-quiz .
+   ```
 
-### Build Docker Image
+2. Run the container:
 
-```bash
-docker build -t feedback-app .
-```
+   ```bash
+   docker run -p 5000:5000 online-quiz
+   ```
 
-### Run Container
+   Access the application at `http://localhost:5000`.
 
-```bash
-docker run -d -p 5000:5000 feedback-app
-```
+## Testing
 
-### Verify
-
-```
-http://localhost:5000
-```
-
----
-
-# 🔹 3. Run Jenkins using Docker
-
-### Pull Jenkins Image
+To run the tests:
 
 ```bash
-docker pull jenkins/jenkins:lts
+python test_app.py
 ```
 
----
+## Project Structure
 
-### Run Jenkins Container (with Docker access)
-
-#### Windows (PowerShell)
-
-```powershell
-docker run -d `
-  -p 8080:8080 `
-  -p 50000:50000 `
-  -v /var/run/docker.sock:/var/run/docker.sock `
-  -v jenkins_home:/var/jenkins_home `
-  --name jenkins-container `
-  jenkins/jenkins:lts
-```
-
-#### Linux / Mac
-
-```bash
-docker run -d \
-  -p 8080:8080 \
-  -p 50000:50000 \
-  -v /var/run/docker.sock:/var/run/docker.sock \
-  -v jenkins_home:/var/jenkins_home \
-  --name jenkins-container \
-  jenkins/jenkins:lts
-```
-
----
-
-### Open Jenkins
-
-```
-http://localhost:8080
-```
-
----
-
-### Get Initial Admin Password
-
-```bash
-docker exec jenkins-container cat /var/jenkins_home/secrets/initialAdminPassword
-```
-
----
-
-### Setup Jenkins
-
-* Install suggested plugins
-* Create admin user
-
----
-
-# 🔹 4. Jenkins CI Pipeline Setup
-
-## Create Pipeline Job
-
-* Go to **New Item → Pipeline**
-* Add GitHub repository URL
-
----
-
-## Enable Auto Trigger
-
-* Go to **Build Triggers**
-* Enable:
-
-```
-Poll SCM
-* * * * *
-```
-
----
-
-## Add Jenkinsfile
-
-```groovy
-pipeline {
-    agent any
-
-    stages {
-        stage('Clone') {
-            steps {
-                git 'YOUR_GITHUB_REPO_LINK'
-            }
-        }
-
-        stage('Build Docker Image') {
-            steps {
-                sh 'docker build -t feedback-app .'
-            }
-        }
-
-        stage('Run Container') {
-            steps {
-                sh 'docker run -d -p 5000:5000 feedback-app'
-            }
-        }
-
-        stage('Test') {
-            steps {
-                sh 'curl http://localhost:5000'
-            }
-        }
-    }
-}
-```
-
----
-
-# 🔹 5. CI Workflow
-
-```
-GitHub → Jenkins → Docker Build → Run Container → Test → Build Status
-```
-
----
-
-# 🔹 6. Test Command
-
-```bash
-curl http://localhost:5000
-```
-
----
-
-# ✅ Features Demonstrated
-
-* Flask Web Application
-* Docker Containerization
-* Jenkins CI Pipeline
-* Automated Build & Test
-* Poll SCM (Auto Trigger)
-
----
-
-# 🧠 Notes
-
-* Ensure Docker is running before starting Jenkins
-* Port 5000 should be free before running container
-* Use `docker ps` to verify running containers
-
----
-
-# 🎯 Outcome
-
-* Code pushed to GitHub triggers Jenkins build
-* Docker image is created automatically
-* Application is deployed in container
-* Basic test cases are executed
-* Build status is displayed in Jenkins
-
----
+- `app.py`: Main Flask application
+- `requirements.txt`: Python dependencies
+- `test_app.py`: Unit tests
+- `static/`: Static files (CSS)
+- `templates/`: HTML templates
+- `Dockerfile`: Docker configuration
+- `Jenkinsfile`: CI/CD pipeline configuration
